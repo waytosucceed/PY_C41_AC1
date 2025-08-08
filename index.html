@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">Introduction to Regular Expressions</h1>
+    <div class="container mt3">
+        <p>
+            Imagine you have built a website, and people are signing up. But someone enters ‘xyz@com’ as their email address. Another person enters just numbers in the ‘Name’ field.  
+<br><br>You can’t sit and manually fix or check each one. You need a smart filter, something that can scan a string and tell, ‘Hey, this looks like an email!’ or ‘This is a phone number!
+<br><br>That’s exactly what <b>Regular Expressions</b> or <b>Regex</b> do. 
+        </p>
+        <br>
+
+        <h2 style="color: red; text-align: center;">
+            <u>REGULAR EXPRESSIONS OR REGEX
+            </u>
+        </h2>
+
+
+
+        <p>
+            <b style="color: blueviolet;">Regular Expressions</b>, or <b style="color: blueviolet;">Regex</b>, are like smart filters. They define a pattern that you want to find inside a string.
+<br><b>For example:</b>
+<br>Let’s say you want to find out if the word umbrella appears in a sentence.
+<br>Here, the pattern you wish to search is just "umbrella".
+<br>To see regex in action, let’s import the re module. re is the short form of regular expressions.
+            <br><img width="15%" src="./images/Image_1.png" alt="">
+            <br>
+            Let’s store a sentence in the variable <b>text</b>.
+            <br><img width="40%" src="./images/Image_2.png" alt="">
+            <br>The re module has a function <b style="color: blueviolet;">findall()</b>
+
+        </p>
+
+        <br>
+
+        <h2 style="color: red; text-align: center;">
+            <u>
+                findall()
+
+            </u>
+        </h2>
+
+        <p>
+            <b style="color: blueviolet;">findall():</b> Finds and returns all parts of a string that match a pattern. <br>
+            <b>Syntax:</b>
+            <br><img width="20%" src="./images/Image_3.png" alt="">
+            <br>
+        <ul style="font-size: 1.4rem;">
+            <li><b>pattern:</b> The regex pattern you want to search for</li>
+            <li><b> string:</b> The text you want to search inside</li>
+
+        </ul>
+        <p>
+            Let’s search for the word “umbrella” in the variable <b>sentence</b>.
+        </p>
+
+        <img width="40%" src="./images/Image_4.png" alt=""> <br> <br>
+        <p>
+           Here, we wrote a pattern, just the word 'umbrella' and findall() looked inside the string and returned a list of all matches.
+        </p>
+        </p>
+
+
+        <h2 style="color: red; text-align: center;">
+            <u>
+                Metacharacters
+            </u>
+        </h2>
+        <p>
+            In the previous example, we searched for a specific word, "umbrella," in a sentence.
+<br>But what if we want to do something more powerful, like
+</p>
+<ul style="font-size: 1.4rem;">
+    <li>Find any word that ends with "ella" (like umbrella, Cinderella, Novella)</li>
+    <li>Find words that start with a capital letter</li>
+    <li>Search for phone numbers, no matter what digits they contain</li>
+    <li>Match repeating patterns like “ha”, “haha”, “hahaha”…</li>
+</ul>
+<p>
+            Now we’re not looking for one fixed word. We’re looking for a pattern. And to describe patterns, we need a special set of symbols called <b style="color: blueviolet;">metacharacters</b>.
+<br><br><b style="color: blueviolet;">Metacharacters</b> are the symbols that give regex its power. They let us describe <b>patterns</b>, not just plain words.
+<br>Let’s have a look at the metacharacters and their meanings.
+
+        <table cellpadding="8" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Metacharacter</th>
+                    <th>Meaning</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>.</td>
+                    <td>Any character (except newline)</td>
+                </tr>
+                <tr>
+                    <td>\d</td>
+                    <td>Any digit (0–9)</td>
+                </tr>
+                <tr>
+                    <td>\w</td>
+                    <td>A word character (letters, digits, _)</td>
+                </tr>
+                <tr>
+                    <td>\s</td>
+                    <td>A whitespace character</td>
+                </tr>
+                <tr>
+                    <td>^</td>
+                    <td>Start of a string</td>
+                </tr>
+                <tr>
+                    <td>$</td>
+                    <td>End of a string</td>
+                </tr>
+                <tr>
+                    <td>*</td>
+                    <td>0 or more times</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td>1 or more times</td>
+                </tr>
+                <tr>
+                    <td>[]</td>
+                    <td>Set of characters</td>
+                </tr>
+                <tr>
+                    <td>{n}</td>
+                    <td>Exactly <em>n</em> repetitions</td>
+                </tr>
+            </tbody>
+        </table>
+        <h2 style="color: red; text-align: center;">
+            <u>
+                Using Metacharacters
+            </u>
+        </h2>
+
+        <p> Many regex patterns use backslashes. But Python also uses backslashes for things like \n (new line) or \t (tab), which can cause confusion.
+<br>To avoid this, we write regex patterns as <b style="color: blueviolet;">raw strings</b> by adding an r before the quotes:
+<br><b style="color: blueviolet;">r'your_pattern_here'</b>
+<br>Now that we’re set up, let’s start using the metacharacters we introduced earlier, one by one, and see how they behave in real text.
+<br>Suppose you have this multiline string stored in a variable called data1.
+
+        </p>
+
+        <br><img width="70%" src="./images/Image_5.png" alt="">
+        <br>
+
+        </p>
+       
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Finding digits (\d):
+            </u>
+        </h4>
+
+
+        <p>
+            Let’s say we want to extract all the digits from the variable <b>data</b>. We’ll use the metacharacter <b style="color: blueviolet;">\d</b>, which stands for any digit from 0 to 9. Since it involves a backslash, we’ll wrap it inside a raw string like <b style="color: blueviolet;">r'\d'</b>.<br>
+            Let’s try it.
+
+            <br><img width="80%" src="./images/Image_6.png" alt="">
+        </p>
+
+        <p>
+            As you can see, this gave us every single digit individually. But we probably want the full number instead of splitting them like this. So let’s take it one step further.
+        </p>
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Finding Numbers of Any Length (\d+):
+            </u>
+        </h4>
+
+
+        <p>
+           The plus(<b style="color: blueviolet;">+</b>) symbol means one or more of the previous patterns.
+<br>So <b style="color: blueviolet;">\d+</b> means one or more digits in a row until something breaks the pattern, like a space, letter, punctuation, or line break.
+<br>Let’s update our code to use \d+ instead of just \d
+
+
+            <br><img width="50%" src="./images/Image_7.png" alt="">
+        </p>
+        <p>Now that’s better! It groups all digits into complete numbers, like the phone numbers,  the house number 316, or the number in the username.
+        </p>
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Finding 10-Digit Numbers (\d{10}):
+            </u>
+        </h4>
+
+
+        <p>What if we want to match only 10-digit numbers? That’s where curly braces <b>{}</b> come in. 
+<br>In regex, <b>{}</b> let us specify exactly how many times a pattern should repeat. So, writing \d{10} means we want to match exactly 10 digits in a row. 
+<br>You’re not limited to 10. You can put any number inside the braces. For example, \d{4} would match exactly four digits. 
+<br>Let’s use \d{10} and try to find only the 10-digit phone numbers in our text.
+
+            <br><img width="60%" src="./images/Image_8.png" alt="">
+        </p>
+        <p>
+            Perfect. This gives us only the phone numbers. It skips the address number 316, which has only 3 digits, and 85, which has only two digits.
+        </p>
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Finding Letters, Digits, and Underscores (\w):
+            </u>
+        </h4>
+
+        <p>
+            The metacharacter <b style="color: blueviolet;">\w</b> is used to match word characters, which include:
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li>Letters (both uppercase and lowercase)</li>
+            <li>Digits</li>
+            <li>Underscore (_)</li>
+        </ul>
+
+        <p>
+            When you use <b style="color: blueviolet;">\w</b>, it matches only one character at a time, so if you run it on a sentence, you'll get each letter, number, or underscore individually.
+<br>Let’s use \w on our text and see how it behaves.
+
+            <br><img width="90%" src="./images/Image_9.gif" alt="">
+        <p>
+            This gave us each letter, digit, or underscore individually.
+        </p>
+        </p>
+
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Finding Full Words and Usernames (\w+):
+            </u>
+        </h4>
+
+
+
+
+        <p>
+            To extract complete words or usernames instead of individual characters, we use <b style="color: blueviolet;">\w+</b>. The plus sign + means “one or more” of the previous pattern, so <b style="color: blueviolet;">\w+</b> matches a continuous sequence of word characters, including letters, digits, and underscores. 
+<br>This is much more useful when working with real text.
+<br><b>For example</b>, it groups letters into full words like "Winnie" and "Martin", and also captures usernames like "wm_user85". It helps to find usernames like "wm_user85" because the underscore is included in what \w considers a word character, so it doesn’t break the match.
+<br>Let’s use \w+ on our text.
+
+            <br><img width="90%" src="./images/Image_10.gif" alt="">
+        </p>
+
+        
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Finding Whitespaces (\s):
+            </u>
+        </h4>
+
+
+        <p>
+            How do we match spaces(' '), tabs(\t), or line breaks(\n)?
+<br>For that, we use the \s metacharacter.
+<br>Let’s try finding all the spaces, tabs, and line breaks in the data.
+
+            <br><img width="90%" src="./images/Image_11.gif" alt="">
+        </p>
+        <p>
+            It gave us every whitespace and linebreak character. It is very useful if you're cleaning text or measuring spacing.
+        </p>
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Matching Any Character (.):
+            </u>
+        </h4>
+
+
+        <p>Now, let’s have a look at one of the most flexible metacharacters in regex, the dot( . ).
+<br>The <b style="color: blueviolet;">dot ( . )</b> is one of the most flexible and sometimes sneaky metacharacters in regex. It matches any single character, except for the newline \n. That includes letters, numbers, punctuation marks, spaces,  basically, almost anything. 
+<br>Think of it as saying: “Give me whatever character is here.”
+<br>It’s powerful, especially when you don’t know exactly what to expect at a certain position in the text.
+<br>Let’s try using dot( . ) on our text.
+
+            <br><img width="90%" src="./images/Image_12.gif" alt="">
+        <p>
+            We don’t usually want every single character matched separately — that’s rarely useful. Instead, we often want to grab a chunk of text, like a full sentence or a whole line. To do that, we can combine the <b>dot( . )</b> with the <b>plus ( + )</b>.
+<br>As we’ve seen before, + means “one or more” of the preceding pattern. So when we write <b>.+</b>, it matches one or more of any character, continuing until something breaks the pattern, usually a newline (\n), which the dot doesn’t match by default.
+<br>Let’s try using .+ on our text.
+
+            <br><img width="90%" src="./images/Image_13.gif" alt="">
+            <br>You’ll notice it matched each line as a chunk, stopping at the newline. If we want to match across newlines, we’ll need to use flags, but we’ll come to that later.
+        </p>
+        </p>
+
+
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Matching Start of String (^):
+            </u>
+        </h4>
+
+        <p>
+            Now, let’s say we want to check if our data starts with the phrase "My name".
+<br>For that, we use the ^ symbol at the beginning of our pattern. It tells regex to match only if "My name" appears right at the start of the string.
+<br>Let’s try it.
+
+            <br><img width="50%" src="./images/Image_14.png" alt="">
+            <br>It returned ['My name'], which means the string does start exactly as we thought.
+        </p>
+
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Matching End of String ($):
+            </u>
+        </h4>
+
+
+        <p>
+            Now let’s test something interesting. What if we want to check whether our entire text ends with a specific value, say, the second phone number 1234567890?
+<br>To do that, we use $. This metacharacter matches the end of the string. So if we write a pattern like 1234567890$, it means we're looking for the exact number 1234567890, but only if it appears right at the end of the string. If that same number is found earlier in the text, it won't count because $ demands that the match happens at the very end.
+<br>Let’s try it and see what happens.
+
+            <br><img width="50%" src="./images/Image_15.png" alt="">
+            <br>Nice, it matched!
+        </p>
+
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Finding Specific Characters Using Sets ([ ]):
+            </u>
+        </h4>
+
+
+
+
+        <p>
+            Sometimes, we want to match only a few specific characters, not an entire pattern. That’s where <b style="color: blueviolet;">character sets</b> come in. In regex, we use <b style="color: blueviolet;">square brackets [ ]</b> to define a set of characters we want to match. A character set tells regex, “Match any one character from this group.”
+<br><b>For example</b>, if we want to find all digits that are either 9 or 8, we can write [98]. This will match any single character that is either 9 or 8, wherever it appears in the text.
+<br>Let’s try it.
+
+            <br><img width="50%" src="./images/Image_16.png" alt="">
+        </p>
+
+
+
+        <p> Character sets can also include <b style="color: blueviolet;">ranges</b>. 
+<br><b>For example</b>, writing [A-Z] tells regex to match any uppercase letter from A to Z. When we use this pattern on our data, it picks out capital letters like “M”, “W”, “I”, and “D” one character at a time.
+<br>Let’s try that on our data.
+
+            <br> <img width="50%" src="./images/Image_17.png" alt="">
+        </p>
+
+        <p>
+            It picked out all the capital letters individually, like “M”, “W”, “M”, “I”, “D”, etc.
+<br>What if we want not just a single capital letter, but a sequence of them?
+<br>We can simply add a + after the set.
+<br>Let’s try it.
+
+
+            <br> <img width="50%" src="./images/Image_18.png" alt="">
+        </p>
+
+
+
+        <p>We can use [a-z] to find all lowercase letters. <br>
+            Let’s try it.
+            <br> <img width="80%" src="./images/Image_19.gif" alt="">
+        </p>
+
+        <p>
+            If you want a sequence of lowercase letters, you can add a + after the set. <br>
+            Let’s try it.
+            <br> <img width="80%" src="./images/Image_20.gif" alt="">
+        </p>
+
+        <p>
+            Now that we’ve seen the individual metacharacters in action, let’s move on to combining them because the real power of regex shines when you want to find usernames, names, addresses, or phone numbers with particular patterns.
+
+        </p>
+
+
+        <h2 style="color: red; text-align: center;">
+            <u>
+                Combining Metacharacters
+            </u>
+        </h2>
+
+
+        <p>
+            In some applications, we want to extract email from a text. We don’t want any random words, but something that resembles a valid email address.
+<br>
+Let’s try to break the email pattern and build the regex step by step.
+</p>
+
+<br><h4 style="color: red; text-align: center;">
+            <u>
+                The Username Part (Before the @)
+            </u>
+        </h4>
+        <p>
+            First comes the username, that’s the part before the @ symbol. This part usually has:
+        <ul style="font-size: 1.4rem;">
+            <li> Letters</li>
+            <li> Digits</li>
+            <li> Sometimes an underscore</li>
+            <li> Sometimes a dot and</li>
+            <li> Sometimes both underscore and dot</li>
+
+        </ul>
+
+        </p>
+
+        <p>
+           We already know the metacharacter \w, which matches word characters and includes letters, digits, and the underscore. So <b style="color: blueviolet;">\w+</b> would match one or more word characters in a row. This is perfect for something like harryjones_81.
+<br>But what if the username contains a dot(.) like winnie.martin?  In regex, a dot (.) doesn't mean "dot" by default. It means “any character.” To match a real dot, we need to <b>escape</b> it with a <b>backslash( \ )</b>. 
+<br>So the regex would be:
+<br><b style="color: blueviolet;">\w+\</b>.
+<br>But what comes after the dot? There could be a character or combination of characters after it. So we again write \w+, which says, "one or more word characters."
+<br>So, putting it together, the regex would be:
+<br> <b style="color: blueviolet;">\w+\.\w+</b>
+<br>This will match things like winnie.martin or riya_s99.
+ 
+        </p>
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                The @ and Domain Part
+            </u>
+        </h4>
+        <p>
+            The second part of the email address contains @ and the domain name. To include @, we can simply write it in the regex pattern. So the regex would be:
+<br><b style="color: blueviolet;">\w+\.\w+@</b>
+<br>After the @, we usually have a domain name like email.com or <span style="color: blue;"><u>gmail.com</u></span>.
+<br>Just like the username part, the domain has letters (\w+), followed by a literal dot (\.), and then a domain extension (\w+ again, like com, org, net).
+<br>The regex would now become:
+ <br><b style="color: blueviolet;">\w+\.\w+@\w+\.\w+</b>
+<br>Let’s see if this can extract the email from our variable <b>data1</b>.
+<br> <img width="50%" src="./images/Image_21.png" alt="">
+        </p>
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Trying the Pattern on Another Email
+            </u>
+        </h4>
+
+        <p>
+            Let’s try to extract the email from the other variable <b>data2</b>.
+<br> <img width="50%" src="./images/Image_22.png" alt="">
+<br>It printed an empty list even if there was an email in the data2. Let’s introspect on what might have gone wrong.
+<br>Let’s look at the email in data2, <span style="color: blue;"><u>josephvector_15@email.com</u></span>
+        </p>
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Why the Pattern Fails?
+            </u>
+        </h4>
+        <p>
+            Let’s revisit the pattern we created for the first part of the email address:
+<br><b style="color: blueviolet;">\w+\.\w+</b>
+<br>This pattern says:
+
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li>First, match one or more word characters (\w+), then</li>
+            <li>Match a dot (\.) then</li>
+            <li>Match one or more word characters again (\w+)</li>
+        </ul>
+        <p>
+            So this works for something like winnie.martin, because that’s one dot between two words.
+<br>But look at josephvector_15, it doesn’t have a dot between two word chunks. It has:
+
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li>Characters</li>
+            <li>Then an underscore (_)</li>
+            <li>Then some digits.</li>
+        </ul>
+        <p>
+            Our current pattern <b>\w+\.\w+</b> expects a dot between two chunks. That’s why it fails here.
+        </p>
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                What do We Want to Match?
+            </u>
+        </h4>
+        <p>
+            We want to match any username part of an email that could be:
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li>just word characters like josephvector</li>
+            <li>or something with a dot like winnie.martin</li>
+            <li>or something with an underscore like jv_user15</li>
+            <li>or even both — like joseph.vector_15</li>
+        </ul>
+        <p>
+            That means we need to allow <b>dots or underscores</b> to appear between word characters.
+        </p>
+
+        <br><h4 style="color: red; text-align: center;">
+            <u>
+                Building a Better Username Pattern
+            </u>
+        </h4>
+        <p>
+            We already know:
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li>\w+ : matches letters, digits, and underscore.</li>
+            <li>A dot needs to be written as \.</li>
+        </ul>
+        <p>
+            So, how do we say, Start with word characters, and optionally allow a dot or underscore in between, possibly more than once?
+<br>Let’s list the characters we want to allow:
+
+        </p>
+        <ul style="font-size: 1.4rem;">
+            <li>Word characters (letters, digits, underscores)( \w )</li>
+            <li>Dot( \.)</li>
+            <li>Underscore is already in \w, so we don't need to write _ separately</li>
+        </ul>
+        <p>
+            We want to allow a mix of \w and . so instead of writing them separately, we can put both inside a <b>set</b> using square brackets [ ].
+<br>Earlier, our regex was:
+ <br><b style="color: blueviolet;">\w+\.\w+@\w+\.\w+</b>
+<br>So, to allow either a word character or a dot, we can combine them inside square brackets [\w\.] This means match one character that is either a word character or a dot.
+<br>Now, with this change, it will become:
+ <br><b style="color: blueviolet;">\w+</b><b style="color: red;">[ \w\.]</b><b style="color: blueviolet;">@\w+\.\w+</b> 
+
+
+<br><br>After the square brackets, we will add + so that it matches one or more characters, where each character is either a word, a character, or a dot.
+<br>Now the regex will be:
+ <br><b style="color: blueviolet;">\w+[\w\.]</b><b style="color: red;">+</b><b style="color: blueviolet;">@\w+\.\w+</b>
+<br>When we write [\w\.], the \. is used to escape the dot so that regex understands we want to match a literal dot, not “any character”.
+<br>But inside a character set, the dot doesn't need to be escaped. So we can write dot(.) and remove the slash.
+<br>The regex will be:
+<br> <b style="color: blueviolet;">\w+[\w</b><b style="color: red;">.</b><b style="color: blueviolet;">]+@\w+\.\w+</b>
+<br>Let’s try to extract email from <b>data2</b>.
+<br> <img width="50%" src="./images/Image_23.png" alt="">
+<br>Let’s try to use this regex pattern to find an email address in <b>data1</b>.
+<br> <img width="50%" src="./images/Image_24.png" alt="">
+        </p>
+
+
+
+
+    </div>
+
+    <!-- Modals -->
+
+
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
